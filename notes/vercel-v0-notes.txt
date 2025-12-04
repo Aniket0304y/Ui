@@ -1,0 +1,4 @@
+Vercel v0 usage quick list:
+- Hero layout and gradient palette were rapidly iterated in Vercel v0 UI.
+- Card group and pricing layout were prototyped and then coded.
+- Motion timing (delays) were refined after exporting structure from Vercel v0.

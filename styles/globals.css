@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------
+   Root Colors
+--------------------------------------------------- */
+:root {
+  --bg: #07070a;
+  --card: rgba(255,255,255,0.03);
+  --muted: #9aa4b2;
+}
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(900px 600px at 20% 10%, rgba(124,92,255,0.15), transparent 60%),
+    radial-gradient(1000px 700px at 80% 80%, rgba(76,198,240,0.10), transparent 70%),
+    #07070a;
+  background-blend-mode: soft-light, normal;
+  color: #e6eef8;
+  font-family: Inter, ui-sans-serif, system-ui;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------
+   Glass Card UI
+--------------------------------------------------- */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s ease;
+}
+
+/* ---------------------------------------------------
+   Focus Styles
+--------------------------------------------------- */
+:focus {
+  outline: 2px solid rgba(124,92,255,0.18);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------
+   Heading Clamp Utility
+--------------------------------------------------- */
+.h-clamp {
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------
+   Navbar Link Hover — Gradient Underline
+--------------------------------------------------- */
+.nav-link {
+  position: relative;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.nav-link:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Gradient underline effect */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(to right, #7c5cff, #4cc6f0);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ---------------------------------------------------
+   Logo Pulse Animation on Click
+--------------------------------------------------- */
+@keyframes pulseAnim {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0px #7c5cff00;
+  }
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 18px #7c5cff66;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0px #7c5cff00;
+  }
+}
+
+.pulse {
+  animation: pulseAnim 0.5s ease;
+}
+
+/* ---------------------------------------------------
+   White Glow Behind Logo (NEW)
+--------------------------------------------------- */
+.logo-glow {
+  position: absolute;
+  inset: -10px;
+  background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+  filter: blur(25px);
+  z-index: 0;
+  border-radius: 9999px;
+  transition: all 0.4s ease;
+}
+
+.logo-glow-hover:hover .logo-glow {
+  opacity: 0.55;
+  transform: scale(1.1);
+}
+
+/* ---------------------------------------------------
+   Smooth Hover Transitions Everywhere
+--------------------------------------------------- */
+* {
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
